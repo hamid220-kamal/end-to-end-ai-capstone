@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Capstone Access Terminal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>AI ACCESS TERMINAL</h1>
+            <div id="auth-status" class="status-indicator">SCANNING...</div>
+        </header>
+
+        <main>
+            <div class="video-container">
+                <img src="{{ url_for('video_feed') }}" alt="Live Feed">
+                <div class="overlay"></div>
+            </div>
+
+            <div class="terminal-interface">
+                <div id="log-output" class="log-window">
+                    <p class="system-msg">> System Initialized...</p>
+                    <p class="system-msg">> Waiting for biometric verification...</p>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" id="command-input" placeholder="Enter command..." disabled>
+                    <button id="send-btn" disabled>EXECUTE</button>
+                    <button id="mic-btn" disabled>🎤</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
